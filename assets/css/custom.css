@@ -1,0 +1,5 @@
+.blog-post p,
+.post-entry p {
+  text-align: justify;
+  hyphens: auto;
+}

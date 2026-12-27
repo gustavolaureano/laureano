@@ -1,3 +1,91 @@
-baseURL = 'https://example.org/'
-locale = 'en-us'
-title = 'My New Hugo Project'
+baseURL = "https://laureano.cc/"
+defaultContentLanguage = "en"
+locale = "en-gb"
+title = "Gustavo Laureano"
+theme = "beautifulhugo"
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+  series = "series"
+
+[related]
+  includeNewer = true
+  threshold = 80
+  toLower = false
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "keywords"
+    weight = 80
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
+[Params]
+  homeTitle = "Gustavo Laureano"
+  subtitle = "Electrical Engineering & Embedded Systems - random thoughts and discoveries"
+  mainSections = ["blog"]
+  logo = "/img/avatar.jpg"
+  share_img = "/img/me.jpg"
+  favicon = "/img/favicon.ico"
+  dateFormat = ":date_long"
+  rss = true
+  readingTime = true
+  wordCount = true
+  colorScheme = "auto"
+  socialShare = true
+  showRelatedPosts = true
+
+  [Params.search]
+    provider = "fuse"
+
+[Params.author]
+  name = "Gustavo Laureano"
+  website = "https://laureano.cc/"
+  email = "gustavo@laureano.cc"
+  github = "gustavolaureano"
+  twitter = "gustavolaureano"
+
+
+[markup.highlight]
+  noClasses = false
+
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+
+[markup.goldmark.parser.attribute]
+  block = true
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 4
+  ordered = false
+
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)']]
+
+[[menu.main]]
+  name = "Blog"
+  url = "blog/"
+  weight = 1
+
+[[menu.main]]
+  name = "About"
+  url = "about/"
+  weight = 2
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+  page = ["HTML"]
