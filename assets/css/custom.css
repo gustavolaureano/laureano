@@ -3,3 +3,35 @@
   text-align: justify;
   hyphens: auto;
 }
+
+/* Preserve intrinsic aspect ratio when images scale down inside containers */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Responsive centered YouTube embeds with 16:9 aspect ratio */
+.youtube-embed {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 1.5rem auto;
+  overflow: hidden;
+}
+
+.youtube-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* On tablet/desktop, cap blog images and YouTube embeds at 1/3 of the page width */
+@media (min-width: 768px) {
+  article.blog-post img,
+  .youtube-embed {
+    max-width: min(100%, 33.333vw);
+  }
+}
